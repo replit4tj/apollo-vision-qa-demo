@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  edge:
+    build:
+      context: ./apps/edge
+      dockerfile: Dockerfile
+    container_name: dotmark-qa-edge
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data
+      - edge-db:/app
+      - edge-overlays:/app/static/overlays
+    environment:
+      - DEBUG=false
+      - PLC_WEBHOOK_URL=http://mock-plc:9090/result
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8080/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - dotmark-net
+
+  hmi:
+    build:
+      context: ./apps/hmi
+      dockerfile: Dockerfile
+    container_name: dotmark-qa-hmi
+    ports:
+      - "5173:80"
+    depends_on:
+      - edge
+    networks:
+      - dotmark-net
+
+  mock-plc:
+    build:
+      context: ./apps/mock-plc
+      dockerfile: Dockerfile
+    container_name: dotmark-qa-plc
+    ports:
+      - "9090:9090"
+    networks:
+      - dotmark-net
+
+volumes:
+  edge-db:
+  edge-overlays:
+
+networks:
+  dotmark-net:
+    driver: bridge

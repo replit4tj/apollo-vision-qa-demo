@@ -1,0 +1,49 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  background: #000;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-bottom: 1px solid #333;
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0066ff;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-tabs button {
+  background: transparent;
+  color: #999;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+
+.nav-tabs button:hover {
+  background: #222;
+  color: #fff;
+}
+
+.nav-tabs button.active {
+  background: #0066ff;
+  color: #fff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}

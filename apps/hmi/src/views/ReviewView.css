@@ -1,0 +1,47 @@
+.review-view {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-bar {
+  background: #222;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-bar h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  max-width: 200px;
+}
+
+.btn-export {
+  background: #00cc44;
+  color: #000;
+  font-weight: 600;
+}
+
+.gallery-placeholder {
+  flex: 1;
+  background: #222;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #666;
+  padding: 48px;
+}

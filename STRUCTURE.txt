@@ -1,0 +1,102 @@
+dotmark-qa/
+├── LICENSE                          # MIT License
+├── README.md                        # Main documentation with demo script
+├── DEPLOYMENT.md                    # Deployment and operations guide
+├── Makefile                         # Build automation
+├── docker-compose.yml               # Multi-container orchestration
+├── .gitignore                       # Git ignore patterns
+├── .dockerignore                    # Docker ignore patterns
+│
+├── configs/
+│   ├── camera.yaml                  # Camera and ROI configuration
+│   └── profiles.yaml                # Quality profiles (4 examples)
+│
+├── data/
+│   └── samples/                     # Sample tyre images (generated)
+│       └── .gitkeep
+│
+├── scripts/
+│   ├── generate_samples.py          # Generate 20 synthetic test images
+│   ├── seed_db.py                   # Initialize database
+│   └── run_local.sh                 # Local development helper
+│
+├── apps/
+│   ├── edge/                        # FastAPI Edge Service (Python)
+│   │   ├── Dockerfile               # Edge service container
+│   │   ├── requirements.txt         # Python dependencies
+│   │   ├── pytest.ini               # Test configuration
+│   │   ├── main.py                  # Application entry point
+│   │   │
+│   │   ├── core/                    # Core utilities
+│   │   │   ├── __init__.py
+│   │   │   ├── config.py            # Settings and configuration
+│   │   │   ├── logging.py           # Structured JSON logging
+│   │   │   └── schemas.py           # Pydantic data models
+│   │   │
+│   │   ├── api/                     # REST API routes
+│   │   │   ├── __init__.py
+│   │   │   └── routes.py            # /inspect, /profiles, /stats, etc.
+│   │   │
+│   │   ├── vision/                  # Vision pipeline
+│   │   │   ├── __init__.py
+│   │   │   ├── analyzer.py          # Color detection, metrics, overlay
+│   │   │   └── decision.py          # PASS/FAIL decision engine
+│   │   │
+│   │   ├── ocr/                     # OCR integration
+│   │   │   ├── __init__.py
+│   │   │   └── resolver.py          # SKU extraction from text
+│   │   │
+│   │   ├── storage/                 # Database layer
+│   │   │   ├── __init__.py
+│   │   │   ├── models.py            # SQLModel schemas
+│   │   │   └── database.py          # Connection and session
+│   │   │
+│   │   ├── profiles/                # Profile management
+│   │   │   ├── __init__.py
+│   │   │   └── loader.py            # YAML loader with hot-reload
+│   │   │
+│   │   ├── mocks/                   # Mock components
+│   │   │   ├── __init__.py
+│   │   │   └── camera.py            # Mock camera simulator
+│   │   │
+│   │   └── tests/                   # pytest test suite
+│   │       ├── __init__.py
+│   │       ├── conftest.py          # Test configuration
+│   │       ├── test_profiles.py     # Profile tests
+│   │       ├── test_analyzer.py     # Vision pipeline tests
+│   │       └── test_decision.py     # Decision engine tests
+│   │
+│   ├── hmi/                         # React TypeScript HMI
+│   │   ├── Dockerfile               # HMI container (nginx)
+│   │   ├── nginx.conf               # Nginx configuration
+│   │   ├── package.json             # Node dependencies
+│   │   ├── tsconfig.json            # TypeScript config
+│   │   ├── tsconfig.node.json       # TypeScript node config
+│   │   ├── vite.config.ts           # Vite build config
+│   │   ├── index.html               # HTML entry point
+│   │   │
+│   │   └── src/
+│   │       ├── main.tsx             # React entry point
+│   │       ├── App.tsx              # Main app component
+│   │       ├── App.css              # App styles
+│   │       ├── index.css            # Global styles
+│   │       │
+│   │       ├── services/
+│   │       │   └── api.ts           # API client (axios)
+│   │       │
+│   │       └── views/
+│   │           ├── RunView.tsx      # Run/Inspect view
+│   │           ├── RunView.css
+│   │           ├── ReviewView.tsx   # Review/Gallery view
+│   │           ├── ReviewView.css
+│   │           ├── TuningView.tsx   # Profile tuning view
+│   │           ├── TuningView.css
+│   │           ├── SystemView.tsx   # System/Stats view
+│   │           └── SystemView.css
+│   │
+│   └── mock-plc/                    # Mock PLC Webhook (Node.js)
+│       ├── Dockerfile               # PLC container
+│       ├── package.json             # Node dependencies
+│       └── server.js                # Express webhook server
+
+Total: 60+ files, ~3500 lines of code

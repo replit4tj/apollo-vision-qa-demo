@@ -1,0 +1,28 @@
+camera:
+  type: mock  # mock | basler | ids
+  width: 2048
+  height: 1536
+  fps: 30
+  exposure_us: 5000
+  gain: 1.0
+
+  mock:
+    sample_dir: ./data/samples
+    loop: true
+    jitter:
+      brightness: 0.1
+      hue: 5
+
+  roi:
+    enabled: true
+    x: 256
+    y: 384
+    width: 1536
+    height: 768
+
+preprocessing:
+  denoise: true
+  denoise_h: 5
+  clahe: false
+  gamma: 1.0
+  downscale_max: 1920

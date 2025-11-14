@@ -1,0 +1,86 @@
+profiles:
+  - profile_id: "yellow_single_dot"
+    sku_regex: "^(215/60R16|225/55R17).*"
+    description: "Single yellow dot for passenger tyres"
+    allowed_colors:
+      - yellow
+    shapes:
+      - dot
+    count_min: 1
+    count_max: 1
+    allow_zero: false
+    thresholds:
+      dot:
+        fill_min: 0.85
+        circularity_min: 0.80
+        edge_cont_min: 0.92
+        overspray_max: 0.05
+      color:
+        yellow_hue: [40, 75]
+        sat_min: 0.35
+        val_min: 0.40
+
+  - profile_id: "red_donut"
+    sku_regex: "^(235/45R18|245/40R19).*"
+    description: "Red donut ring for performance tyres"
+    allowed_colors:
+      - red
+    shapes:
+      - donut
+    count_min: 1
+    count_max: 1
+    allow_zero: false
+    thresholds:
+      donut:
+        ring_cont_min: 0.95
+        thickness_cov_max: 0.08
+        circularity_min: 0.75
+      color:
+        red_hue_low: [-10, 10]
+        red_hue_high: [170, 180]
+        sat_min: 0.35
+        val_min: 0.40
+
+  - profile_id: "yellow_multi_dot"
+    sku_regex: "^(195/65R15).*"
+    description: "Two to four yellow dots for economy tyres"
+    allowed_colors:
+      - yellow
+    shapes:
+      - dot
+    count_min: 2
+    count_max: 4
+    allow_zero: false
+    thresholds:
+      dot:
+        fill_min: 0.80
+        circularity_min: 0.75
+        edge_cont_min: 0.88
+        overspray_max: 0.08
+        min_spacing: 50
+      color:
+        yellow_hue: [40, 75]
+        sat_min: 0.30
+        val_min: 0.35
+
+  - profile_id: "optional_red_dot"
+    sku_regex: "^(205/55R16).*"
+    description: "Optional red dot (can be absent)"
+    allowed_colors:
+      - red
+    shapes:
+      - dot
+    count_min: 0
+    count_max: 1
+    allow_zero: true
+    thresholds:
+      dot:
+        fill_min: 0.85
+        circularity_min: 0.80
+        edge_cont_min: 0.90
+        overspray_max: 0.05
+      color:
+        red_hue_low: [-10, 10]
+        red_hue_high: [170, 180]
+        sat_min: 0.35
+        val_min: 0.40
